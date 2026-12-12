@@ -1,514 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Ayushman Singh</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ayushman Singh — Video Editor, Motion & Graphic Designer, Web Dev</title>
+  <meta name="description" content="Ayushman Singh — video editor, motion & graphic designer, social media manager and web developer. A cinematic edit-suite portfolio built as a 3D timeline." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://noahstarboy.github.io/portfoilio-website/" />
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ayushman Singh — FRAME ZERO" />
+  <meta property="og:description" content="A cinematic 3D video-editing timeline portfolio. Scroll = move the playhead." />
+  <meta property="og:image" content="./your-image.png" />
+  <meta property="og:url" content="https://noahstarboy.github.io/portfoilio-website/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ayushman Singh — FRAME ZERO" />
+  <meta name="twitter:description" content="A cinematic 3D video-editing timeline portfolio." />
+  <meta name="twitter:image" content="./your-image.png" />
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #0e0e0e;
-            color: #fff;
-            line-height: 1.6;
-            opacity: 0;
-            animation: fadeIn 1s ease forwards;
-        }
+  <!-- Fonts: condensed display + monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 60px;
-            background: #0e0e0e;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            animation: slideDown 1s ease forwards;
-        }
-
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .logo {
-            font-size: 50px;
-            font-weight: 700;
-        }
-
-        .logo span {
-            color: #f1c40f;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 30px;
-            font-size: 16px;
-            font-weight: 800;
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background: #f44336;
-            transition: width 0.3s;
-        }
-
-        nav a:hover::after,
-        nav a.active::after {
-            width: 100%;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #f44336;
-        }
-
-        section {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            padding: 60px 20px;
-            text-align: center;
-        }
-
-        .main {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-
-        .main-text h2 {
-            font-size: 24px;
-        }
-
-        .main-text h2 span {
-            color: #f44336;
-        }
-
-        .main-text h1 {
-            font-size: 38px;
-            font-weight: 700;
-            margin: 10px 0;
-            white-space: nowrap;
-            overflow: hidden;
-            border-right: 2px solid #fff;
-            animation: typing 4s steps(30, end), blink 0.75s step-end infinite;
-        }
-
-        @keyframes typing {
-            from {
-                width: 0;
-            }
-
-            to {
-                width: 100%;
-            }
-        }
-
-        @keyframes blink {
-            50% {
-                border-color: transparent;
-            }
-        }
-
-        .main-text p {
-            font-size: 18px;
-            margin-top: 20px;
-            color: #ccc;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeSlide 1.5s ease 4s forwards;
-        }
-
-        @keyframes fadeSlide {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .image-container {
-            position: relative;
-            width: 350px;
-            height: 350px;
-        }
-
-        .circle {
-            width: 100%;
-            height: 100%;
-            border: 10px solid #ffffff;
-            border-radius: 50%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 1;
-        }
-
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            position: relative;
-            z-index: 2;
-        }
-
-        .section-title {
-            font-size: 32px;
-            margin-bottom: 20px;
-            color: #f1c40f;
-        }
-
-        .about-content,
-        .service-content,
-        .contact-content {
-            color: #ccc;
-            max-width: 800px;
-            font-size: 28px;
-            line-height: 1.8;
-        }
-
-        .services {
-            min-height: 30vh;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .service-box {
-            background: #1e1e1e;
-            padding: 20px;
-            border-radius: 10px;
-            width: 200px;
-            text-align: center;
-            transition: transform 0.3s;
-            color: white;
-        }
-
-        .service-box img {
-            width: 150px;
-            height: 180px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            object-fit: cover;
-        }
-
-
-        .service-box:hover {
-            transform: scale(1.05);
-            text-shadow: 0 0 15px #f1c40f;
-            color: #f1c40f;
-        }
-
-        .work-gallery {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .work-item video {
-            width: 180px;
-            height: 320px;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease;
-        }
-
-        .work-item video:hover {
-            transform: scale(1.05);
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 400px;
-            width: 100%;
-            margin-top: 20px;
-        }
-
-        input,
-        textarea {
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            background: #1e1e1e;
-            color: white;
-        }
-
-        button {
-            padding: 12px;
-            background: #f1c40f;
-            border: none;
-            color: #0e0e0e;
-            font-weight: 700;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: #e1b40e;
-        }
-
-        #scrollTopBtn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #f1c40f;
-            color: #0e0e0e;
-            border: none;
-            padding: 12px;
-            font-size: 20px;
-            border-radius: 50%;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 100;
-        }
-
-        #scrollTopBtn.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #scrollTopBtn:hover {
-            background: #e1b40e;
-            transform: scale(1.1);
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 20px;
-            }
-
-            .main {
-                flex-direction: column;
-            }
-        }
-
-        @keyframes slideFadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .slide-fade-in {
-            opacity: 0;
-            transform: translateY(-20px);
-            transition: all 0.6s ease-out;
-        }
-
-        .slide-fade-in.visible {
-            animation: slideFadeIn 0.8s ease-out forwards;
-        }
-    </style>
+  <!-- Three.js + GSAP + Lenis (pinned; ESM-friendly for the bundled build) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.169.0",
+      "three/addons/": "https://esm.sh/three@0.169.0/examples/jsm/",
+      "gsap": "https://esm.sh/gsap@3.12.5",
+      "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+      "lenis": "https://esm.sh/lenis@1.1.14"
+    }
+  }
+  </script>
 </head>
-
 <body>
+  <!-- ===================== PRELOADER ===================== -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Rendering portfolio">
+    <div class="loader__bar">
+      <span id="loaderFill" class="loader__fill"></span>
+    </div>
+    <div class="loader__meta">
+      <span class="mono">RENDERING</span>
+      <span class="mono"><span id="loaderPct">0</span>%</span>
+      <span class="mono" id="loaderTc">00:00:00:00</span>
+    </div>
+    <div class="loader__hint mono">FRAME ZERO — A FILM ABOUT EDITING</div>
+  </div>
 
-    <header>
-        <div class="logo">Port<span>folio</span></div>
-        <nav>
-            <a href="#home" class="active">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#service">SERVICES</a>
-            <a href="#work">WORK</a>
-            <a href="#contact">CONTACT</a>
-        </nav>
-    </header>
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="hud hud--top">
+    <a href="#scene-hero" class="hud__brand mono" data-scramble>AYUSHMAN&nbsp;SINGH</a>
+    <nav class="hud__nav" aria-label="Primary">
+      <a href="#scene-about"   class="mono" data-scramble>ABOUT</a>
+      <a href="#scene-services" class="mono" data-scramble>SERVICES</a>
+      <a href="#scene-works"   class="mono" data-scramble>WORKS</a>
+      <a href="#scene-lab"     class="mono" data-scramble>LAB</a>
+      <a href="#scene-contact" class="mono" data-scramble>CONTACT</a>
+    </nav>
+    <div class="hud__tools">
+      <button class="btn-chip mono" id="qualityToggle" type="button" aria-pressed="false" title="Toggle render quality">QUALITY: <span data-quality-label>HIGH</span></button>
+      <button class="btn-chip mono" id="soundToggle" type="button" aria-pressed="false" title="Toggle ambient sound" aria-label="Toggle ambient sound">
+        <span class="rec-dot" aria-hidden="true"></span> SOUND: <span data-sound-label>OFF</span>
+      </button>
+    </div>
+  </header>
 
-    <section id="home">
-        <div class="main">
-            <div class="main-text">
-                <h2><span>Hello,</span> my name is</h2>
-                <h1>Ayushman Singh</h1>
-                <p>I am a passionate <span style="color: #ff4b5c;">Video Editor</span> dedicated to creating impactful
-                    storytelling content that engages your audience.</p>
-            </div>
-            <div class="image-container">
-                <div class="circle"></div>
-                <img src="your-image.png" alt="Ayushman Singh">
-            </div>
+  <!-- ===================== RIGHT REC INDICATOR ===================== -->
+  <div class="hud hud--rec" aria-hidden="true">
+    <span class="rec-dot rec-dot--pulse"></span>
+    <span class="mono">REC</span>
+    <span class="mono" id="hudTc">00:00:00:00</span>
+  </div>
+
+  <!-- ===================== SCROLL STAGE (pinned 3D canvas behind content) ===================== -->
+  <div class="stage" aria-hidden="true">
+    <canvas id="gl"></canvas>
+    <div class="stage__grain" aria-hidden="true"></div>
+    <div class="stage__safe" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+    </div>
+  </div>
+
+  <!-- ===================== SCENES ===================== -->
+  <main id="film">
+    <!-- SCENE 1 - HERO -->
+    <section id="scene-hero" class="scene scene--hero" data-scene="ACTION" aria-label="Hero">
+      <div class="scene__inner">
+        <p class="eyebrow mono">00 · ACTION — TAKE 01</p>
+        <h1 class="hero__title">
+          <span class="hero__word">AYUSHMAN</span><br />
+          <span class="hero__word">SINGH</span>
+        </h1>
+        <div class="hero__sub mono" aria-live="polite">
+          <span id="heroRotator">VIDEO EDITOR</span>
+          <span class="heartbeat" aria-hidden="true">o</span>
         </div>
-    </section>
-
-    <section id="about">
-        <h2 class="section-title slide-fade-in">About Me</h2>
-        <div class="about-content">
-            <p>I am a Video Editor, Graphic Designer, Web Developer (learning), and Social Media Manager passionate
-                about creative storytelling.</p>
+        <p class="hero__lead">I cut stories frame by frame — motion, design and code in one timeline.</p>
+        <div class="hero__cta">
+          <a href="#scene-works" class="btn-magnetic" data-magnetic><span class="mono">VIEW WORKS</span></a>
+          <a href="#scene-contact" class="btn-ghost mono" data-scramble>GET IN TOUCH</a>
         </div>
+        <p class="scroll-cue mono" aria-hidden="true">SCROLL TO PLAY v</p>
+      </div>
     </section>
 
-    <section id="service">
-        <h2 class="section-title slide-fade-in">Services</h2>
-        <div class="services">
-            <div class="service-box">
-                <img src="video-editing.png" alt="Video Editing">
-                <p>Video Editing</p>
-            </div>
-
-            <div class="service-box">
-                <img src="graphic-designing.png" alt="Graphic Designing">
-                <p>Graphic Designing</p>
-            </div>
-
-            <div class="service-box">
-                <img src="web-development.png" alt="Web Development">
-                <p>Web Development</p>
-            </div>
-
-            <div class="service-box">
-                <img src="social-media.png" alt="Social Media Management">
-                <p>Social Media Management</p>
-            </div>
+    <!-- SCENE 2 - ABOUT -->
+    <section id="scene-about" class="scene scene--about" data-scene="THE EDITOR" aria-label="About">
+      <div class="scene__inner">
+        <p class="eyebrow mono">01 · THE EDITOR</p>
+        <h2 class="reveal-title" data-words>
+          I don't just edit video — I direct rhythm, colour and story until a frame feels inevitable.
+        </h2>
+        <p class="reveal-body" data-words>
+          I'm Ayushman Singh, a video editor and motion &amp; graphic designer building bold, beat-driven
+          work for creators and brands. I move fluidly between the NLE, After Effects, print and the browser —
+          and I'm currently learning web development to ship experiences that live in the same timeline.
+        </p>
+        <dl class="counters" aria-label="Experience counters">
+          <div class="counter"><dt class="mono">VIDEOS EDITED</dt><dd data-count="450">0</dd></div>
+          <div class="counter"><dt class="mono">CLIENTS</dt><dd data-count="64">0</dd></div>
+          <div class="counter"><dt class="mono">YEARS EXPERIENCE</dt><dd data-count="6">0</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <section id="work">
-        <h2 class="section-title slide-fade-in">My Work</h2>
-        <div class="work-gallery">
-            <div class="work-item"><video src="video1.mp4" controls></video></div>
-            <div class="work-item"><video src="video2.mp4" controls></video></div>
-            <div class="work-item"><video src="video3.mp4" controls></video></div>
-            <div class="work-item"><video src="video4.mp4" controls></video></div>
-            <div class="work-item"><video src="video5.mp4" controls></video></div>
+    <!-- SCENE 3 - SERVICES / TIMELINE -->
+    <section id="scene-services" class="scene scene--services" data-scene="THE TIMELINE" aria-label="Services">
+      <div class="scene__inner">
+        <p class="eyebrow mono">02 · THE TIMELINE</p>
+        <h2 class="reveal-title" data-words>Four tracks, one output.</h2>
+        <div class="tracks" role="list">
+          <article class="track" role="listitem" tabindex="0">
+            <span class="track__label mono">V1</span>
+            <div class="track__clips">
+              <button class="clip" type="button"><span class="clip__bar" style="--w:74%"></span><span class="mono clip__t">VIDEO EDITING</span>
+                <span class="clip__detail">Narrative cuts, reels, colour, sound design, delivery for every platform.</span></button>
+            </div>
+          </article>
+          <article class="track" role="listitem" tabindex="0">
+            <span class="track__label mono">V2</span>
+            <div class="track__clips">
+              <button class="clip" type="button"><span class="clip__bar" style="--w:58%"></span><span class="mono clip__t">GRAPHIC DESIGNING</span>
+                <span class="clip__detail">Posters, thumbnails, brand systems and print-ready artwork.</span></button>
+            </div>
+          </article>
+          <article class="track" role="listitem" tabindex="0">
+            <span class="track__label mono">V3</span>
+            <div class="track__clips">
+              <button class="clip" type="button"><span class="clip__bar" style="--w:42%"></span><span class="mono clip__t">WEB DEVELOPMENT</span>
+                <span class="clip__detail">Learning fast — building landing pages and interactive front-ends.</span></button>
+            </div>
+          </article>
+          <article class="track" role="listitem" tabindex="0">
+            <span class="track__label mono">A1</span>
+            <div class="track__clips">
+              <button class="clip" type="button"><span class="clip__bar" style="--w:66%"></span><span class="mono clip__t">SOCIAL MEDIA MGMT</span>
+                <span class="clip__detail">Content strategy, scheduling, growth and community for creators.</span></button>
+            </div>
+          </article>
+          <div class="playhead" aria-hidden="true"></div>
         </div>
+      </div>
     </section>
 
-    <section id="contact">
-        <h2 class="section-title slide-fade-in">Contact Me</h2>
-        <div class="contact-content">
-            <form action="https://formspree.io/f/xpwdrbrv" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="5" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-            <div id="success-message" style="display: none; margin-top: 20px; color: green; font-weight: bold;">
-                Thank you! Your message has been sent. 🚀
-            </div>
+    <!-- SCENE 4 - WORKS / SCREENING ROOM -->
+    <section id="scene-works" class="scene scene--works" data-scene="THE SCREENING ROOM" aria-label="Works">
+      <div class="scene__inner">
+        <p class="eyebrow mono">03 · THE SCREENING ROOM</p>
+        <h2 class="reveal-title" data-words>Selected works.</h2>
+        <div class="chips" role="tablist" aria-label="Filter works">
+          <button class="chip mono is-active" role="tab" aria-selected="true" data-filter="ALL">ALL</button>
+          <button class="chip mono" role="tab" aria-selected="false" data-filter="REELS">REELS</button>
+          <button class="chip mono" role="tab" aria-selected="false" data-filter="MOTION GRAPHICS">MOTION GRAPHICS</button>
+          <button class="chip mono" role="tab" aria-selected="false" data-filter="GRAPHICS">GRAPHICS</button>
+          <button class="chip mono" role="tab" aria-selected="false" data-filter="WEB">WEB</button>
+        </div>
+        <p class="works__hint mono">DRAG · SCROLL · SWIPE TO SCRUB THE STRIP — CLICK A CLIP TO PLAY</p>
+        <ul class="works-fallback mono" id="worksFallback" aria-label="Works list fallback"></ul>
+      </div>
     </section>
 
-    <button onclick="topFunction()" id="scrollTopBtn">↑</button>
+    <!-- SCENE 5 - MOTION LAB -->
+    <section id="scene-lab" class="scene scene--lab" data-scene="MOTION LAB" aria-label="Motion lab">
+      <div class="scene__inner">
+        <p class="eyebrow mono">04 · MOTION LAB</p>
+        <h2 class="reveal-title" data-words>Motion graphics, engineered live.</h2>
+        <p class="reveal-body" data-words>Six code-driven loops running in real time. Swap any canvas for a real .mp4 when your edit is ready.</p>
+        <div class="lab-grid" id="labGrid" role="list"></div>
+      </div>
+    </section>
 
-    <script>
-        window.addEventListener('scroll', function () {
-            const scrollBtn = document.getElementById("scrollTopBtn");
-            if (window.scrollY > 300) {
-                scrollBtn.classList.add("show");
-            } else {
-                scrollBtn.classList.remove("show");
-            }
-        });
+    <!-- SCENE 6 - CONTACT / EXPORT -->
+    <section id="scene-contact" class="scene scene--contact" data-scene="EXPORT" aria-label="Contact">
+      <div class="scene__inner">
+        <p class="eyebrow mono">05 · EXPORT</p>
+        <h2 class="reveal-title" data-words>Let's render something together.</h2>
 
-        function topFunction() {
-            document.body.scrollTop = 0;
-            document.documentElement.scrollTop = 0;
-        }
-    </script>
+        <form id="contactForm" class="export-dialog" novalidate>
+          <div class="export-dialog__head mono">
+            <span>EXPORT SETTINGS</span><span class="rec-dot" aria-hidden="true"></span>
+          </div>
+          <label class="field">
+            <span class="mono">01 — NAME</span>
+            <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Your name" />
+          </label>
+          <label class="field">
+            <span class="mono">02 — EMAIL</span>
+            <input type="email" id="fEmail" name="email" autocomplete="email" required placeholder="you@email.com" />
+          </label>
+          <label class="field">
+            <span class="mono">03 — MESSAGE</span>
+            <textarea id="fMsg" name="message" rows="4" required placeholder="Tell me about the project..."></textarea>
+          </label>
+          <!-- honeypot -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
 
-    <script>
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.2
-        });
+          <button type="submit" class="export-btn btn-magnetic" data-magnetic>
+            <span class="mono" data-export-label>EXPORT &#9656;</span>
+            <span class="export-btn__fill" aria-hidden="true"></span>
+          </button>
+          <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
 
-        document.querySelectorAll('.slide-fade-in').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://instagram.com/your-handle" target="_blank" rel="noopener" class="mono" data-scramble>INSTAGRAM</a></li>
+          <li><a href="https://youtube.com/@your-handle" target="_blank" rel="noopener" class="mono" data-scramble>YOUTUBE</a></li>
+          <li><a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener" class="mono" data-scramble>LINKEDIN</a></li>
+          <li><a href="mailto:hello@example.com" class="mono" data-scramble>EMAIL</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        const form = document.getElementById('contact-form');
-        const successMessage = document.getElementById('success-message');
+  <!-- ===================== CINEMA PLAYER (fullscreen) ===================== -->
+  <div id="cinema" class="cinema" hidden aria-modal="true" role="dialog" aria-label="Video player">
+    <button class="cinema__close mono" id="cinemaClose" aria-label="Close player">CLOSE</button>
+    <video id="cinemaVideo" class="cinema__video" playsinline preload="none"></video>
+    <div class="cinema__controls">
+      <button id="cPlay" class="btn-chip mono" aria-label="Play or pause">PLAY / PAUSE</button>
+      <input id="cSeek" class="cinema__seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+      <span class="mono" id="cTime">00:00 / 00:00</span>
+      <button id="cMute" class="btn-chip mono" aria-label="Mute or unmute">MUTE</button>
+    </div>
+    <div class="cinema__meta mono"><span id="cinemaTitle"></span></div>
+  </div>
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault(); // Stop the form from submitting normally
+  <!-- ===================== BOTTOM MINI TIMELINE ===================== -->
+  <footer class="hud hud--timeline" aria-label="Scroll timeline">
+    <span class="mono" id="tlScene">ACTION</span>
+    <div class="tl" aria-hidden="true">
+      <div class="tl__track"><span class="tl__fill" id="tlFill"></span><span class="tl__head" id="tlHead"></span></div>
+    </div>
+    <span class="mono" id="tlPercent">000%</span>
+  </footer>
 
-            const formData = {
-                name: form.elements.name.value,
-                email: form.elements.email.value,
-                message: form.elements.message.value
-            };
+  <!-- ===================== CONFETTI CANVAS ===================== -->
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
-            try {
-                const response = await fetch(form.action, {
-                    method: form.method,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(formData)
-                });
-
-                if (response.ok) {
-                    form.reset(); // Clear the form fields
-                    successMessage.style.display = 'block'; // Show success message
-                } else {
-                    alert('Oops! Something went wrong. Please try again.');
-                }
-            } catch (error) {
-                alert('Oops! Something went wrong. Please try again.');
-            }
-        });
-    </script>
-
+  <script type="module" src="./src/main.js"></script>
 </body>
-
 </html>
