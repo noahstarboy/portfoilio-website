@@ -93,20 +93,25 @@ async function boot() {
 
 /* -------------------------------------------------------------- works */
 async function loadWorks() {
-  try {
-    const res = await fetch('./works.json', { cache: 'no-cache' });
-    const data = await res.json();
-    return data.works || [];
-  } catch (err) {
-    console.warn('[FRAME ZERO] could not load works.json, using inline fallback', err);
-    return [
-      { id: 'w1', title: 'Neon Nights', category: 'REELS', year: '2025', src: './video1.mp4', poster: './your-image.png' },
-      { id: 'w2', title: 'Kinetic Brand Reel', category: 'MOTION GRAPHICS', year: '2025', src: './video2.mp4', poster: './your-image.png' },
-      { id: 'w3', title: 'Poster System 01', category: 'GRAPHICS', year: '2024', src: './video3.mp4', poster: './your-image.png' },
-      { id: 'w4', title: 'Landing Page Tease', category: 'WEB', year: '2025', src: './video4.mp4', poster: './your-image.png' },
-      { id: 'w5', title: 'RGB Split Pack', category: 'MOTION GRAPHICS', year: '2025', src: './video5.mp4', poster: './your-image.png' },
-    ];
+  // Try the built location first, then the repo's public/ path (static Pages),
+  // then fall back to an inline list so the site never shows an empty gallery.
+  const candidates = ['./works.json', './public/works.json'];
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && Array.isArray(data.works) && data.works.length) return data.works;
+    } catch { /* try next */ }
   }
+  console.warn('[FRAME ZERO] works.json not found — using inline fallback');
+  return [
+    { id: 'w1', title: 'Neon Nights', category: 'REELS', year: '2025', src: './video1.mp4', poster: './your-image.png' },
+    { id: 'w2', title: 'Kinetic Brand Reel', category: 'MOTION GRAPHICS', year: '2025', src: './video2.mp4', poster: './your-image.png' },
+    { id: 'w3', title: 'Poster System 01', category: 'GRAPHICS', year: '2024', src: './video3.mp4', poster: './your-image.png' },
+    { id: 'w4', title: 'Landing Page Tease', category: 'WEB', year: '2025', src: './video4.mp4', poster: './your-image.png' },
+    { id: 'w5', title: 'RGB Split Pack', category: 'MOTION GRAPHICS', year: '2025', src: './video5.mp4', poster: './your-image.png' },
+  ];
 }
 
 /** accessible fallback list of works (hidden visually, real for SEO/screen-reader) */
