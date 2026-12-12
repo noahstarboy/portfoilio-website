@@ -244,3 +244,16 @@ img,video{max-width:100%;display:block}
   [data-words] .word{opacity:1;transform:none}
   .tracks{transform:none}
 }
+/* Keep text readable over the 3D scene */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.88) 0%,
+    rgba(10, 10, 10, 0.55) 45%,
+    rgba(10, 10, 10, 0.1) 100%
+  );
+}
