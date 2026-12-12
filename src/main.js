@@ -1,8 +1,10 @@
 /* =====================================================================
    MAIN — FRAME ZERO orchestration
    Loader → 3D Stage → GSAP ScrollTrigger scenes → HUD → Lab → Form
+   NOTE: styles are linked in index.html (not imported here) so the site
+   also runs straight from the branch without a Vite build (GitHub Pages).
    ===================================================================== */
-import './styles.css';
+import * as THREE from 'three';
 import Stage from './three/Stage.js';
 import { Reel } from './three/reel.js';
 import MotionLab from './ui/lab.js';
@@ -65,8 +67,8 @@ async function boot() {
   labLoop();
 
   // raycast for reel hover + PLAY cursor
-  const raycaster = new (await import('three')).Raycaster();
-  const pointer = new (await import('three')).Vector2();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
   window.addEventListener('pointermove', (e) => {
     pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
   }, { passive: true });
@@ -91,20 +93,25 @@ async function boot() {
 
 /* -------------------------------------------------------------- works */
 async function loadWorks() {
-  try {
-    const res = await fetch('./works.json', { cache: 'no-cache' });
-    const data = await res.json();
-    return data.works || [];
-  } catch (err) {
-    console.warn('[FRAME ZERO] could not load works.json, using inline fallback', err);
-    return [
-      { id: 'w1', title: 'Neon Nights', category: 'REELS', year: '2025', src: './video1.mp4', poster: './your-image.png' },
-      { id: 'w2', title: 'Kinetic Brand Reel', category: 'MOTION GRAPHICS', year: '2025', src: './video2.mp4', poster: './your-image.png' },
-      { id: 'w3', title: 'Poster System 01', category: 'GRAPHICS', year: '2024', src: './video3.mp4', poster: './your-image.png' },
-      { id: 'w4', title: 'Landing Page Tease', category: 'WEB', year: '2025', src: './video4.mp4', poster: './your-image.png' },
-      { id: 'w5', title: 'RGB Split Pack', category: 'MOTION GRAPHICS', year: '2025', src: './video5.mp4', poster: './your-image.png' },
-    ];
+  // Try the built location first, then the repo's public/ path (static Pages),
+  // then fall back to an inline list so the site never shows an empty gallery.
+  const candidates = ['./works.json', './public/works.json'];
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && Array.isArray(data.works) && data.works.length) return data.works;
+    } catch { /* try next */ }
   }
+  console.warn('[FRAME ZERO] works.json not found — using inline fallback');
+  return [
+    { id: 'w1', title: 'Neon Nights', category: 'REELS', year: '2025', src: './video1.mp4', poster: './your-image.png' },
+    { id: 'w2', title: 'Kinetic Brand Reel', category: 'MOTION GRAPHICS', year: '2025', src: './video2.mp4', poster: './your-image.png' },
+    { id: 'w3', title: 'Poster System 01', category: 'GRAPHICS', year: '2024', src: './video3.mp4', poster: './your-image.png' },
+    { id: 'w4', title: 'Landing Page Tease', category: 'WEB', year: '2025', src: './video4.mp4', poster: './your-image.png' },
+    { id: 'w5', title: 'RGB Split Pack', category: 'MOTION GRAPHICS', year: '2025', src: './video5.mp4', poster: './your-image.png' },
+  ];
 }
 
 /** accessible fallback list of works (hidden visually, real for SEO/screen-reader) */

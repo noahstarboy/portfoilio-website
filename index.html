@@ -25,14 +25,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- Three.js + GSAP + Lenis (pinned; ESM-friendly for the bundled build) -->
+  <!-- Styles (plain link so the site also works without a Vite build) -->
+  <link rel="stylesheet" href="./src/styles.css" />
+
+  <!-- Three.js + GSAP + Lenis (CDN; the Vite build resolves these to node_modules) -->
   <script type="importmap">
   {
     "imports": {
       "three": "https://esm.sh/three@0.169.0",
       "three/addons/": "https://esm.sh/three@0.169.0/examples/jsm/",
       "gsap": "https://esm.sh/gsap@3.12.5",
-      "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+      "gsap/": "https://esm.sh/gsap@3.12.5/",
       "lenis": "https://esm.sh/lenis@1.1.14"
     }
   }
