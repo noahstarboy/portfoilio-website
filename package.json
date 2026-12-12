@@ -1,0 +1,22 @@
+{
+  "name": "frame-zero",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FRAME ZERO — cinematic 3D timeline portfolio for Ayushman Singh",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-media.mjs",
+    "preview": "vite preview --port 4173",
+    "compress": "bash scripts/compress-videos.sh",
+    "deploy": "npm run build && npx gh-pages -d dist"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.14",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
