@@ -1,0 +1,60 @@
+{
+  "_readme": "Videos + your-image.png live at the REPO ROOT (reused in place). Add a new work = append one object below. category must be one of: REELS | MOTION GRAPHICS | GRAPHICS | WEB",
+  "works": [
+    {
+      "id": "w1",
+      "title": "Neon Nights",
+      "category": "REELS",
+      "year": "2025",
+      "client": "Self-initiated",
+      "role": "Edit · Color · Sound",
+      "src": "./video1.mp4",
+      "poster": "./your-image.png",
+      "description": "Night-drive reel graded with a teal/amber split-tone and hard-beat cut rhythm."
+    },
+    {
+      "id": "w2",
+      "title": "Kinetic Brand Reel",
+      "category": "MOTION GRAPHICS",
+      "year": "2025",
+      "client": "Studio Sample",
+      "role": "Motion Design",
+      "src": "./video2.mp4",
+      "poster": "./your-image.png",
+      "description": "Punchy kinetic type reel built for social — 9:16, beat-synced."
+    },
+    {
+      "id": "w3",
+      "title": "Poster System 01",
+      "category": "GRAPHICS",
+      "year": "2024",
+      "client": "Concept",
+      "role": "Art Direction",
+      "src": "./video3.mp4",
+      "poster": "./your-image.png",
+      "description": "A modular print-to-screen poster system exploring grid and glitch."
+    },
+    {
+      "id": "w4",
+      "title": "Landing Page Tease",
+      "category": "WEB",
+      "year": "2025",
+      "client": "Concept",
+      "role": "Build · Motion",
+      "src": "./video4.mp4",
+      "poster": "./your-image.png",
+      "description": "Scroll-driven hero tease for a product landing page prototype."
+    },
+    {
+      "id": "w5",
+      "title": "RGB Split Pack",
+      "category": "MOTION GRAPHICS",
+      "year": "2025",
+      "client": "Asset Pack",
+      "role": "Motion Design",
+      "src": "./video5.mp4",
+      "poster": "./your-image.png",
+      "description": "Glitch / RGB-split transition pack — 12 cuts, ready for editors."
+    }
+  ]
+}
