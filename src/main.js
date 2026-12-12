@@ -1,8 +1,10 @@
 /* =====================================================================
    MAIN — FRAME ZERO orchestration
    Loader → 3D Stage → GSAP ScrollTrigger scenes → HUD → Lab → Form
+   NOTE: styles are linked in index.html (not imported here) so the site
+   also runs straight from the branch without a Vite build (GitHub Pages).
    ===================================================================== */
-import './styles.css';
+import * as THREE from 'three';
 import Stage from './three/Stage.js';
 import { Reel } from './three/reel.js';
 import MotionLab from './ui/lab.js';
@@ -65,8 +67,8 @@ async function boot() {
   labLoop();
 
   // raycast for reel hover + PLAY cursor
-  const raycaster = new (await import('three')).Raycaster();
-  const pointer = new (await import('three')).Vector2();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
   window.addEventListener('pointermove', (e) => {
     pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
   }, { passive: true });
