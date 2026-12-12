@@ -38,9 +38,15 @@ export class Reel {
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = 'none';
+      // 'auto' so a first frame is available for the texture (otherwise the
+      // plane renders black until the video is hovered/played).
+      video.preload = 'auto';
       video.setAttribute('muted', '');
       video.dataset.id = w.id;
+      // seek slightly in so the paused video shows a real frame, not black
+      video.addEventListener('loadeddata', () => {
+        try { video.currentTime = 0.1; } catch (e) { /* ignore */ }
+      });
 
       const tex = new THREE.VideoTexture(video);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -66,10 +72,10 @@ export class Reel {
       this.group.add(plane);
       this.planes.push(plane);
 
-      // poster fallback image (behind plane) — used until video is played
-      this.stage.registerVideoTexture(uniforms);
+      // Stage's render loop reads `v.uniforms.uTime.value`, so register an
+      // object that has a `.uniforms` property (not the bare uniforms map).
+      this.stage.registerVideoTexture({ uniforms });
 
-      // lazy: only attach src when near the works chapter
       video.pause();
     });
 

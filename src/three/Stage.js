@@ -124,21 +124,23 @@ export class Stage {
     const hero = this._newChapter('hero', 0);
 
     // --- film reel: a torus + spokes ---
-    this.reel = new THREE.Group();
+    // NOTE: named `filmReel` (not `reel`) so it never collides with the
+    // Works "Reel" class instance that main.js may assign to `stage.reel`.
+    this.filmReel = new THREE.Group();
     const reelMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.28 });
     const torus = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.16, 24, 90), reelMat);
-    this.reel.add(torus);
+    this.filmReel.add(torus);
     for (let i = 0; i < 6; i++) {
       const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.3, 0.08), reelMat);
       spoke.rotation.z = (i / 6) * Math.PI;
       spoke.position.set(Math.cos(spoke.rotation.z) * 0.75, Math.sin(spoke.rotation.z) * 0.75, 0);
-      this.reel.add(spoke);
+      this.filmReel.add(spoke);
     }
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.3, 24), new THREE.MeshStandardMaterial({ color: COLORS.neon, emissive: COLORS.neon, emissiveIntensity: 0.4 }));
     hub.rotation.x = Math.PI / 2;
-    this.reel.add(hub);
-    this.reel.position.set(-3.6, 1.4, -1);
-    hero.add(this.reel);
+    this.filmReel.add(hub);
+    this.filmReel.position.set(-3.6, 1.4, -1);
+    hero.add(this.filmReel);
 
     // --- clapperboard stick ---
     const clap = new THREE.Group();
@@ -336,7 +338,8 @@ export class Stage {
     });
   }
 
-  /** register a video texture so liquid shader can animate it */
+  /** register a video texture so liquid shader can animate it.
+   *  Expects an object shaped like { uniforms: { uTime: { value } } } */
   registerVideoTexture(obj) { this._videoTextures.push(obj); }
 
   _onPointer(e) {
@@ -368,8 +371,9 @@ export class Stage {
   start() {
     const loop = () => {
       this._raf = requestAnimationFrame(loop);
-      const t = this.clock.getElapsedTime();
+      // getDelta() must run first; it also advances elapsedTime.
       const dt = this.clock.getDelta();
+      const t = this.clock.elapsedTime;
 
       // ease mouse for parallax
       this.mouse.lerp(this.mouseTarget, 0.06);
@@ -382,7 +386,7 @@ export class Stage {
       this.camera.rotation.z = this.mouse.x * 0.02 * amp;
 
       // hero motion
-      if (this.reel) this.reel.rotation.z += dt * 0.6;
+      if (this.filmReel) this.filmReel.rotation.z += dt * 0.6;
       if (this.clap) { this.clap.rotation.y = Math.sin(t * 0.5) * 0.25 + this.mouse.x * 0.2; this.clap.rotation.x = -0.1 + this.mouse.y * 0.1; }
       if (this.monitor) { this.monitor.rotation.y = this.mouse.x * 0.25; this.monitor.rotation.x = -this.mouse.y * 0.15; }
       if (this.monitorUniforms) this.monitorUniforms.uTime.value = t;
@@ -394,7 +398,6 @@ export class Stage {
       if (this.tlClips) {
         const local = THREE.MathUtils.clamp((this.scroll - 0.33) / 0.22, 0, 1);
         this.tlClips.forEach((c, i) => {
-          const target = c.userData.enterX - 6;
           c.position.x = THREE.MathUtils.lerp(c.position.x, c.userData.enterX - local * 6, 0.08);
           c.rotation.y = -0.35 + local * 0.35;
           // hovering a clip (raycast handled in reel.js) lifts it via userData.lift
